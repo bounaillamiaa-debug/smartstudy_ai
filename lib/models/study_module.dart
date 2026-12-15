@@ -1,3 +1,4 @@
+
 class StudyModule {
   final String id;
   String title;
@@ -15,20 +16,14 @@ class StudyModule {
     required this.plannedMinutes,
   });
 
+  // Calcul de la priorité selon le niveau de maîtrise
   String get priority {
-    final days = examDate.difference(DateTime.now()).inDays;
-
-    int score = (5 - masteryLevel) * 2 + coefficient;
-
-    if (days <= 7) {
-      score += 3;
-    } else if (days <= 14) {
-      score += 2;
+    if (masteryLevel <= 2) {
+      return 'Élevée';
+    } else if (masteryLevel <= 3) {
+      return 'Moyenne';
+    } else {
+      return 'Faible';
     }
-
-    if (score >= 9) return 'Élevée';
-    if (score >= 5) return 'Moyenne';
-
-    return 'Faible';
   }
 }

@@ -1,12 +1,19 @@
-import 'package:material_ui/material_ui.dart';
+
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import '../models/study_module.dart';
+import '../providers/study_provider.dart';
 import '../widgets/module_card.dart';
+import 'add_module_screen.dart';
 
 class ModulesScreen extends StatefulWidget {
-  final List<StudyModule> modules;
+  final List<StudyModule>? modules;
 
-  const ModulesScreen({super.key, this.modules = const []});
+  const ModulesScreen({
+    super.key,
+    this.modules,
+  });
 
   @override
   State<ModulesScreen> createState() => _ModulesScreenState();
@@ -14,7 +21,6 @@ class ModulesScreen extends StatefulWidget {
 
 class _ModulesScreenState extends State<ModulesScreen> {
   static const Color blue = Color(0xFF78A3C4);
-
   static const Color cream = Color(0xFFF4F1E7);
   static const Color brown = Color(0xFF684636);
   static const Color darkBrown = Color(0xFF3B201B);
@@ -22,24 +28,53 @@ class _ModulesScreenState extends State<ModulesScreen> {
   String searchText = '';
   String selectedPriority = 'Tous';
 
-  final List<String> priorities = ['Tous', 'Élevée', 'Moyenne', 'Faible'];
+  final List<String> priorities = [
+    'Tous',
+    'Élevée',
+    'Moyenne',
+    'Faible',
+  ];
 
-  List<StudyModule> get filteredModules {
-    return widget.modules.where((module) {
-      final matchesSearch = module.title.toLowerCase().contains(
-        searchText.toLowerCase(),
-      );
+  void openAddForm() {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => const AddModuleScreen(),
+      ),
+    );
+  }
 
-      final matchesPriority =
-          selectedPriority == 'Tous' || module.priority == selectedPriority;
-
-      return matchesSearch && matchesPriority;
-    }).toList();
+  void openEditForm(StudyModule module) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => AddModuleScreen(
+          module: module,
+        ),
+      ),
+    );
   }
 
   @override
   Widget build(BuildContext context) {
+    final providerModules = context.watch<StudyProvider>().modules;
+
+    final modules = widget.modules ?? providerModules;
+
+    final filteredModules = modules.where((module) {
+      final matchesSearch = module.title
+          .toLowerCase()
+          .contains(searchText.toLowerCase());
+
+      final matchesPriority = selectedPriority == 'Tous' ||
+          module.priority == selectedPriority;
+
+      return matchesSearch && matchesPriority;
+    }).toList();
+
     return Scaffold(
+      backgroundColor: cream,
+
       appBar: AppBar(
         backgroundColor: cream,
         elevation: 0,
@@ -52,15 +87,29 @@ class _ModulesScreenState extends State<ModulesScreen> {
           ),
         ),
       ),
+
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: openAddForm,
+        backgroundColor: brown,
+        foregroundColor: Colors.white,
+        icon: const Icon(Icons.add),
+        label: const Text('Ajouter un module'),
+      ),
+
       body: SafeArea(
         child: Padding(
           padding: const EdgeInsets.all(18),
+
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+
               const Text(
                 'Organise tes révisions',
-                style: TextStyle(color: brown, fontSize: 15),
+                style: TextStyle(
+                  color: brown,
+                  fontSize: 15,
+                ),
               ),
 
               const SizedBox(height: 20),
@@ -73,7 +122,10 @@ class _ModulesScreenState extends State<ModulesScreen> {
                 },
                 decoration: InputDecoration(
                   hintText: 'Rechercher un module...',
-                  prefixIcon: const Icon(Icons.search, color: blue),
+                  prefixIcon: const Icon(
+                    Icons.search,
+                    color: blue,
+                  ),
                   filled: true,
                   fillColor: Colors.white,
                   border: OutlineInputBorder(
@@ -132,6 +184,7 @@ class _ModulesScreenState extends State<ModulesScreen> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
+
                   Text(
                     '${filteredModules.length} modules',
                     style: const TextStyle(
@@ -149,13 +202,39 @@ class _ModulesScreenState extends State<ModulesScreen> {
                     ? const Center(
                         child: Text(
                           'Aucun module disponible',
-                          style: TextStyle(color: brown, fontSize: 16),
+                          style: TextStyle(
+                            color: brown,
+                            fontSize: 16,
+                          ),
                         ),
                       )
                     : ListView.builder(
+                        padding: const EdgeInsets.only(bottom: 80),
                         itemCount: filteredModules.length,
                         itemBuilder: (context, index) {
-                          return ModuleCard(module: filteredModules[index]);
+                          final module = filteredModules[index];
+
+                          return Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              Expanded(
+                                child: ModuleCard(
+                                  module: module,
+                                ),
+                              ),
+
+                              IconButton(
+                                tooltip: 'Modifier',
+                                onPressed: () {
+                                  openEditForm(module);
+                                },
+                                icon: const Icon(
+                                  Icons.edit,
+                                  color: brown,
+                                ),
+                              ),
+                            ],
+                          );
                         },
                       ),
               ),

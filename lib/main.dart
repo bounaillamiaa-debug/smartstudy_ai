@@ -1,9 +1,17 @@
-import 'package:material_ui/material_ui.dart';
+
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import 'screens/modules_screen.dart';
+import 'providers/study_provider.dart';
 
 void main() {
-  runApp(const SmartStudyApp());
+  runApp(
+    ChangeNotifierProvider(
+      create: (_) => StudyProvider(),
+      child: const SmartStudyApp(),
+    ),
+  );
 }
 
 class SmartStudyApp extends StatelessWidget {
@@ -14,10 +22,15 @@ class SmartStudyApp extends StatelessWidget {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
       title: 'SmartStudy AI',
+
       theme: ThemeData(
-        scaffoldBackgroundColor: const Color(0xFFF4F1E7),
+        scaffoldBackgroundColor: const Color(0xFFFFF7ED),
         useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: const Color(0xFF713D20),
+        ),
       ),
+
       home: const ModulesScreen(),
     );
   }
