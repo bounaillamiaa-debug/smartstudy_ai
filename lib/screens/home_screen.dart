@@ -429,7 +429,7 @@ class _AddEditModuleScreenState
                                 ),
                                 const SizedBox(height: 7),
                                 DropdownButtonFormField<int>(
-                                  value: coefficient,
+                                 initialValue: coefficient,
                                   decoration: decoration('Coefficient'),
                                   items: List.generate(10, (index) {
                                     final value = index + 1;

@@ -1,4 +1,6 @@
 
+import 'package:cloud_firestore/cloud_firestore.dart';
+
 class StudyModule {
   final String id;
   String title;
@@ -25,5 +27,28 @@ class StudyModule {
     } else {
       return 'Faible';
     }
+  }
+
+  // Convertir un module en données pour Firestore
+  Map<String, dynamic> toMap() {
+    return {
+      'title': title,
+      'coefficient': coefficient,
+      'masteryLevel': masteryLevel,
+      'examDate': Timestamp.fromDate(examDate),
+      'plannedMinutes': plannedMinutes,
+    };
+  }
+
+  // Reconstituer un module depuis Firestore
+  factory StudyModule.fromMap(String id, Map<String, dynamic> map) {
+    return StudyModule(
+      id: id,
+      title: map['title'] as String,
+      coefficient: (map['coefficient'] as num).toInt(),
+      masteryLevel: (map['masteryLevel'] as num).toInt(),
+      examDate: (map['examDate'] as Timestamp).toDate(),
+      plannedMinutes: (map['plannedMinutes'] as num).toInt(),
+    );
   }
 }

@@ -48,10 +48,10 @@ class ModuleCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: Colors.white,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: lightBlue.withOpacity(0.5)),
+        border: Border.all(color: lightBlue.withValues(alpha: 0.5)),
         boxShadow: [
           BoxShadow(
-            color: darkBrown.withOpacity(0.06),
+            color: darkBrown.withValues(alpha: 0.06),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -88,7 +88,7 @@ class ModuleCard extends StatelessWidget {
                   vertical: 7,
                 ),
                 decoration: BoxDecoration(
-                  color: priorityColor.withOpacity(0.12),
+                  color: Colors.black.withValues(alpha: 0.1),
                   borderRadius: BorderRadius.circular(20),
                 ),
                 child: Text(

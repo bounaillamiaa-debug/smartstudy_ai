@@ -41,46 +41,46 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions web = FirebaseOptions(
-    apiKey: 'AIzaSyAzc995R-2Shq2xURtn8sdPDvPWLkO2YUQ',
-    appId: '1:1077293459632:web:2dde485118b565f82af375',
-    messagingSenderId: '1077293459632',
-    projectId: 'smartstudyai-2a28f',
-    authDomain: 'smartstudyai-2a28f.firebaseapp.com',
-    storageBucket: 'smartstudyai-2a28f.firebasestorage.app',
-    measurementId: 'G-HNP4JERSYH',
+    apiKey: 'AIzaSyABs7Jj-CeyvL4pHuf6JUwuBk5OR0sG-C8',
+    appId: '1:716367046593:web:59b4d3984f08f0af9ef140',
+    messagingSenderId: '716367046593',
+    projectId: 'smartstudyai-7eff5',
+    authDomain: 'smartstudyai-7eff5.firebaseapp.com',
+    storageBucket: 'smartstudyai-7eff5.firebasestorage.app',
+    measurementId: 'G-L4ZWX9WBP1',
   );
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyDzE1vUow7ngiUACKq08FeXG43RTez35I8',
-    appId: '1:1077293459632:android:e87f0965a42671412af375',
-    messagingSenderId: '1077293459632',
-    projectId: 'smartstudyai-2a28f',
-    storageBucket: 'smartstudyai-2a28f.firebasestorage.app',
+    apiKey: 'AIzaSyCiL5KMAn7BQ6YHFltXiUdEyvuZrA1koEc',
+    appId: '1:716367046593:android:44e97bf574247fe39ef140',
+    messagingSenderId: '716367046593',
+    projectId: 'smartstudyai-7eff5',
+    storageBucket: 'smartstudyai-7eff5.firebasestorage.app',
   );
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyAzODqBrqIUu9vRME-iqY1L3Q9qcIYjVrU',
-    appId: '1:1077293459632:ios:a611fc9fdccd84b12af375',
-    messagingSenderId: '1077293459632',
-    projectId: 'smartstudyai-2a28f',
-    storageBucket: 'smartstudyai-2a28f.firebasestorage.app',
+    apiKey: 'AIzaSyAQzeQ9YM8rg_43hZY9I-V3plVC4Gd5kkI',
+    appId: '1:716367046593:ios:adf6cf9ac29491419ef140',
+    messagingSenderId: '716367046593',
+    projectId: 'smartstudyai-7eff5',
+    storageBucket: 'smartstudyai-7eff5.firebasestorage.app',
     iosBundleId: 'com.example.smartstudyAi',
   );
   static const FirebaseOptions macos = FirebaseOptions(
-    apiKey: 'AIzaSyAzODqBrqIUu9vRME-iqY1L3Q9qcIYjVrU',
-    appId: '1:1077293459632:ios:a611fc9fdccd84b12af375',
-    messagingSenderId: '1077293459632',
-    projectId: 'smartstudyai-2a28f',
-    storageBucket: 'smartstudyai-2a28f.firebasestorage.app',
+    apiKey: 'AIzaSyAQzeQ9YM8rg_43hZY9I-V3plVC4Gd5kkI',
+    appId: '1:716367046593:ios:adf6cf9ac29491419ef140',
+    messagingSenderId: '716367046593',
+    projectId: 'smartstudyai-7eff5',
+    storageBucket: 'smartstudyai-7eff5.firebasestorage.app',
     iosBundleId: 'com.example.smartstudyAi',
   );
 
   static const FirebaseOptions windows = FirebaseOptions(
-    apiKey: 'AIzaSyAzc995R-2Shq2xURtn8sdPDvPWLkO2YUQ',
-    appId: '1:1077293459632:web:ba1eb1dda7b02dfb2af375',
-    messagingSenderId: '1077293459632',
-    projectId: 'smartstudyai-2a28f',
-    authDomain: 'smartstudyai-2a28f.firebaseapp.com',
-    storageBucket: 'smartstudyai-2a28f.firebasestorage.app',
-    measurementId: 'G-T5XY7Q05DS',
+    apiKey: 'AIzaSyABs7Jj-CeyvL4pHuf6JUwuBk5OR0sG-C8',
+    appId: '1:716367046593:web:3bcc065010742cac9ef140',
+    messagingSenderId: '716367046593',
+    projectId: 'smartstudyai-7eff5',
+    authDomain: 'smartstudyai-7eff5.firebaseapp.com',
+    storageBucket: 'smartstudyai-7eff5.firebasestorage.app',
+    measurementId: 'G-CPJT0VN1W3',
   );
 }
